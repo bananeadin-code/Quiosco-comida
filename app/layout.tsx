@@ -5,7 +5,8 @@ import "./globals.css";
 
 const font = Inter({
   subsets: ['latin'],
-  weight: ['400', '700', '900']
+  weight: ['400', '700', '900'],
+  fallback: ['system-ui', 'sans-serif'],
 })
 
 export const metadata: Metadata = {

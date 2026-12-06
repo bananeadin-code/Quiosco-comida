@@ -1,5 +1,6 @@
 import OrderSidebar from "@/components/order/OrderSidebar";
 import OrderSummary from "@/components/order/OrderSummary";
+import ToastNotification from "@/components/ui/ToastNotification";
 import React from "react";
 
 export default function RootLayout({
@@ -18,6 +19,8 @@ export default function RootLayout({
 
                 <OrderSummary />
             </div>
+
+            <ToastNotification />
         </>
     )
 }
