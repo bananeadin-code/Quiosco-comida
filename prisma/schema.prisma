@@ -1,21 +1,26 @@
-// use prisma-8
-
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+datasource db {
+  provider = "postgresql"
 }
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  slug String
+  products Product[]
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+  name String
+  price Float
+  image String
+  categoryId Int
+  category Category @relation(fields: [categoryId], references: [id])
+}
+
+
