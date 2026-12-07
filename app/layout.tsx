@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter }from "next/font/google";
 // @ts-ignore - Next.js provides the CSS module type declarations at build time.
 import "./globals.css";
+import { themeInitScript } from "@/src/theme";
 
 const font = Inter({
   subsets: ['latin'],
@@ -20,9 +21,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
-        className={`${font.className} bg-gray-100 antialiased`}
+        className={`${font.className} bg-gray-100 dark:bg-neutral-900 dark:text-neutral-100 antialiased`}
       >
         {children}
       </body>

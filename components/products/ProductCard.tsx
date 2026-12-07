@@ -9,7 +9,7 @@ type ProductCardProps = {
 
 export default function ProductCard({product}: ProductCardProps) {
     return (
-        <div className="border bg-white">
+        <div className="border bg-white dark:bg-neutral-800 dark:border-neutral-700">
 
             <Image
                 width={400}

@@ -68,12 +68,12 @@ export default function OrderSummary() {
                         <input 
                          type="text"
                          placeholder="Tu nombre"
-                         className="bg-white border border-gray-100 p-2 w-full" 
+                         className="bg-white border border-gray-100 dark:bg-neutral-800 dark:border-neutral-700 dark:placeholder-neutral-400 p-2 w-full" 
                          name="name"
                         />
 
                         <input type="submit" 
-                         className="py-2 font-bold rounded uppercase text-white bg-black w-full text-center cursor-pointer"
+                         className="py-2 font-bold rounded uppercase text-white bg-black dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white w-full text-center cursor-pointer"
                          value="Confirmar pedido"
                         />
                     </form>
